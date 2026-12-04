@@ -9,7 +9,6 @@
 ## Group 1: Happy path (works as intended)
 
 - Valid email + valid password, click Sign In: lands on the dashboard
-- Same, but submit with the Enter key
 - Email typed in different case: still works (to confirm)
 - Email with stray spaces around it: trimmed, or a clear message
 - Refresh after login: still logged in
@@ -105,3 +104,27 @@ Seen in the Reset Password screenshot: email field, instruction text, disabled "
 - Idle session expires
 - Logout ends the session on the server too
 - Page cannot be framed (clickjacking)
+
+## Group 8: Accessibility
+
+The product is about inclusive participation, so this group matters more than usual.
+
+- Keyboard only: logical Tab order (email, password, eye icon, Forgot password, Sign In, sign-up links), Enter submits
+- Focus ring visible on every control
+- Eye icon reachable by keyboard and has an accessible name
+- Screen reader: fields have labels, errors are announced and tied to their field
+- Colour contrast on the pink links, the Sign In button label and the small floating labels
+- Zoom 200% and 400%: nothing clipped, no sideways scroll
+- Page title says what the page is
+- Caps Lock warning in the password field (nice to have)
+
+## Group 9: Devices and browsers
+
+- Desktop (1920x1080) and laptop (1366x768): layout as in the screenshot, hero left and form right
+- Tablet, portrait and landscape: form stays usable, hero scales or collapses
+- Mobile (375 and 360 wide): single column, no sideways scroll, tap targets large enough
+- Rotate the phone with data typed: values kept
+- On-screen keyboard does not cover Sign In, email field shows the email keyboard
+- Chrome, Firefox, Safari, Edge: same behavior
+- Chrome on Android, Safari on iOS: autofill and password manager work
+- Page load time on broadband and on 4G
