@@ -76,3 +76,32 @@ Seen in the Reset Password screenshot: email field, instruction text, disabled "
 - After the reset: old password stops working, new one works
 - New password that breaks the password rules: rejected with a clear message
 - Many requests in a row: rate limited, no flood of emails
+
+## Group 6: Edge cases
+
+- Very long email (256+ characters): validation error or field limit, layout holds
+- Very long password (1,000+ characters): rejected cleanly, no timeout or server error
+- Unicode and emoji in email and password
+- Paste with a trailing newline or tab
+- Double-click on Sign In: only one request goes through
+- Network lost while submitting: friendly error, data kept, button usable again
+- Very slow network: loading state shown, no double submit
+- Server error (500 or 503): friendly message, no stack trace
+- Logged out in one tab, other tab keeps working: it must be sent to Sign In
+- Cookies disabled: clear message or graceful failure
+- Same account logged in on two browsers: follows the product rule, nothing breaks
+- Device clock changed: login still works
+
+## Group 7: Security
+
+- SQL injection text in email and in password: login rejected, no database error shown
+- Script text in the email field: never runs, encoded if echoed back
+- Credentials never appear in the URL, sent by POST over HTTPS
+- Opening the page over http: redirected to https
+- Many wrong passwords on one account: lockout, throttle or CAPTCHA
+- Login messages and response time look the same for known and unknown emails
+- Sign-up screen shows "Email already taken": reveals which emails are registered (worth reporting as a risk)
+- Session cookie flags: HttpOnly, Secure, SameSite
+- Idle session expires
+- Logout ends the session on the server too
+- Page cannot be framed (clickjacking)
