@@ -128,3 +128,15 @@ The product is about inclusive participation, so this group matters more than us
 - Chrome, Firefox, Safari, Edge: same behavior
 - Chrome on Android, Safari on iOS: autofill and password manager work
 - Page load time on broadband and on 4G
+
+## Group 10: End-to-end journeys (several steps in one flow)
+
+Flows where one step depends on the one before. Each step carries its own check, so a failure points to a step.
+
+- Daily use: log in, refresh, log out, press Back, log in again
+- Forgot password: request link, open email, set new password, old password rejected, new one works
+- Locked out and recovered: wrong passwords until lockout, reset password, log in
+- Mistakes then success: empty submit, wrong password, corrected input (errors clear each time)
+- Phone journey: log in in portrait, rotate, log out
+- Two tabs: log in, log out in the second tab, act in the first
+- Offline then back: submit offline (error), reconnect, retry works
