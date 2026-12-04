@@ -51,3 +51,28 @@ Email format
 After an error
 - Fix the field: the error clears or updates
 - Error shows next to the field it belongs to
+
+## Group 4: Password field
+
+- Typed characters are masked by default
+- Eye icon: value stays the same, cursor stays in the field
+- After a failed login: field is masked again, or the state is at least consistent
+- Copying the masked password does not expose it (to confirm)
+- Pasting into the field works, so password managers are not blocked
+- Field attributes allow browsers to remember credentials (`username`, `current-password`)
+
+## Group 5: Forgot / reset password journey
+
+Seen in the Reset Password screenshot: email field, instruction text, disabled "Reset password" button, "Remembered it? Sign in" link.
+
+- Opens from Forgot password; button is disabled while the email is empty
+- Button enables once a valid email is entered
+- Registered email: confirmation shown, email arrives with a working link
+- Unregistered email: same confirmation as above, no hint whether the account exists
+- Invalid email format: inline error, button stays disabled
+- "Remembered it? Sign in": back to Sign In
+- Link expires after its time limit, clear message and a way to ask for a new one
+- Link works only once
+- After the reset: old password stops working, new one works
+- New password that breaks the password rules: rejected with a clear message
+- Many requests in a row: rate limited, no flood of emails
